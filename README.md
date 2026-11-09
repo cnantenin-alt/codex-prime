@@ -1,28 +1,40 @@
-# Codex Prime
+# PROJET NCONDE
 
-Mon premier dépôt GitHub, avec une page web prête pour **GitHub Pages**.
+Site statique pour Cloudflare Pages, sans build, sans JavaScript dans les pages, sans ressource externe.
 
-## 🌐 Site en ligne
+## Structure
 
-Une fois GitHub Pages activé, le site est disponible ici :
-**https://cnantenin-alt.github.io/codex-prime/**
+- `index.html`, `contact.html`, `aide.html`, `info-site.html`, `accessibilite.html`, `donnees-personnelles.html`, `mentions-legales.html` : pages
+- `style.css` : feuille de style unique
+- `_headers` : en-têtes de sécurité (CSP, etc.)
+- `functions/api/contact.js` : Cloudflare Pages Function qui traite le formulaire (`POST /api/contact`)
 
-## 📁 Contenu
+## Déploiement (Cloudflare Pages)
 
-| Fichier       | Rôle                                         |
-|---------------|----------------------------------------------|
-| `index.html`  | Page d'accueil du site (HTML + CSS intégrés) |
-| `README.md`   | Ce fichier                                   |
+1. Créer un projet Cloudflare Pages (glisser-déposer l'archive ou lien avec un dépôt).
+2. Aucune commande de build. Dossier de sortie : la racine du projet.
+3. Le dossier `functions/` est détecté automatiquement.
 
-## 🚀 Activer GitHub Pages
+## Stockage des messages (Workers KV)
 
-1. Ouvre **Settings → Pages** dans le dépôt.
-2. Dans **Build and deployment**, choisis **Source : Deploy from a branch**.
-3. Sélectionne la branche **`main`** et le dossier **`/ (root)`**, puis **Save**.
-4. Après une minute environ, le site est publié à l'adresse ci-dessus.
+1. Créer un namespace Workers KV dans le tableau de bord Cloudflare.
+2. Le lier à la Function sous le nom `MESSAGES` (Settings > Bindings ; l'emplacement du réglage peut varier).
+3. Redéployer si nécessaire.
 
-> ℹ️ Avec un compte GitHub gratuit, GitHub Pages ne fonctionne que sur un dépôt **public**.
+Sans ce binding, le formulaire répond par une erreur 503 et rien n'est stocké. Les messages sont conservés 360 jours puis supprimés automatiquement par KV (`expirationTtl`).
 
-## ✏️ Modifier le site
+## Vérification dans le tableau de bord
 
-Modifie `index.html` (directement sur GitHub avec l'icône ✏️, ou en local), puis enregistre (commit) : le site se met à jour automatiquement.
+Vérifier qu'aucune injection automatique de script n'est activée (par exemple Web Analytics). Sinon, la page Données personnelles (« aucun cookie ni traceur ») devient fausse.
+
+## Valeurs [SCAP] à remplacer
+
+Lister les emplacements :
+
+```
+grep -rn "\[SCAP\]" .
+```
+
+## Limites
+
+L'envoi des messages par e-mail n'est pas implémenté. Il nécessiterait un service d'envoi et un secret à placer en variable d'environnement Cloudflare, jamais dans le HTML.

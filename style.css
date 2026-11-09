@@ -1,0 +1,190 @@
+:root {
+  --fond: #ffffff;
+  --texte: #1a1a1a;
+  --lien: #0b3d91;
+  --lien-visite: #5a2a82;
+  --bordure: #767676;
+  --accent: #0b3d91;
+  --focus: #b35900;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+header,
+main,
+footer {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+header {
+  border-bottom: 2px solid var(--bordure);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+header a {
+  color: var(--texte);
+  text-decoration: none;
+}
+
+header a:hover {
+  text-decoration: underline;
+}
+
+main {
+  min-height: 60vh;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  margin: 1rem 0;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin: 2rem 0 0.5rem;
+}
+
+a {
+  color: var(--lien);
+  text-decoration: underline;
+}
+
+a:visited {
+  color: var(--lien-visite);
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #ffffff;
+}
+
+.lien-evitement {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  z-index: 10;
+}
+
+.lien-evitement:visited {
+  color: #ffffff;
+}
+
+.lien-evitement:focus,
+.lien-evitement:focus-visible {
+  top: 0.5rem;
+}
+
+.hors-ecran {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+form p {
+  margin: 1rem 0;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+input[type="checkbox"] + label,
+.case label {
+  display: inline;
+  font-weight: 400;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  max-width: 40rem;
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--texte);
+  background: #ffffff;
+  border: 2px solid var(--bordure);
+  border-radius: 4px;
+}
+
+textarea {
+  min-height: 10rem;
+}
+
+input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.6rem 1.5rem;
+  color: #ffffff;
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #082c69;
+}
+
+footer {
+  border-top: 2px solid var(--bordure);
+  margin-top: 2rem;
+}
+
+footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.erreurs {
+  border-left: 4px solid #b00020;
+  padding: 0.5rem 1rem;
+  background: #fdf0f2;
+}
