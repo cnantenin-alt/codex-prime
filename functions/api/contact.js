@@ -11,25 +11,28 @@ const EN_TETES = {
   "Content-Type": "text/html; charset=utf-8",
   "Cache-Control": "no-store",
   "Content-Security-Policy":
-    "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+    "default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "X-Content-Type-Options": "nosniff",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 };
 
-const FOOTER = `<footer>
-  <nav aria-label="Pied de page">
-    <ul>
-      <li><a href="/contact.html">Contact</a></li>
-      <li><a href="/aide.html">Aide</a></li>
-      <li><a href="/info-site.html">Info site</a></li>
-      <li><a href="/accessibilite.html">Accessibilité : non conforme</a></li>
-      <li><a href="https://cnantenin-alt.github.io/codex-prime/#projet">Site de NCO</a></li>
-      <li><a href="/donnees-personnelles.html">Cookies / Données personnelles</a></li>
-      <li><a href="/mentions-legales.html">Mentions légales</a></li>
-    </ul>
-  </nav>
-</footer>`;
+const FOOTER = `  <footer>
+    <div class="container">
+      <nav aria-label="Pied de page" class="nav-pied">
+        <ul>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="aide.html">Aide</a></li>
+          <li><a href="info-site.html">Info site</a></li>
+          <li><a href="accessibilite.html">Accessibilité : non conforme</a></li>
+          <li><a href="https://cnantenin-alt.github.io/codex-prime/#projet">Site de NCO</a></li>
+          <li><a href="donnees-personnelles.html">Cookies / Données personnelles</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+      <p>© 2026 Codex Prime</p>
+    </div>
+  </footer>`;
 
 function escapeHtml(valeur) {
   return String(valeur)
@@ -41,22 +44,33 @@ function escapeHtml(valeur) {
 }
 
 function page(titre, corps) {
-  return `<!doctype html>
+  return `<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escapeHtml(titre)} – PROJET NCONDE</title>
-  <link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtml(titre)} · Codex Prime</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="lien-evitement" href="#contenu">Aller au contenu</a>
-<header>
-  <a href="/index.html">PROJET NCONDE</a>
-</header>
-<main id="contenu">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <header>
+    <div class="container">
+      <a class="logo" href="index.html">Codex <span>Prime</span></a>
+      <nav aria-label="Navigation principale" class="nav-principale">
+        <a href="index.html">Accueil</a>
+        <a href="outils.html">Outils</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="container page">
+    <nav aria-label="Fil d'Ariane" class="ariane"><ol><li><a href="index.html">Accueil</a></li><li><a href="contact.html">Contact</a></li><li aria-current="page">${escapeHtml(titre)}</li></ol></nav>
 ${corps}
-</main>
+  </main>
+
 ${FOOTER}
 </body>
 </html>
@@ -72,7 +86,7 @@ function pageConfirmation() {
     "Message envoyé",
     `  <h1>Message envoyé</h1>
   <p>Votre message a bien été enregistré. Merci.</p>
-  <p><a href="/index.html">Retour à l'accueil</a></p>`,
+  <p><a href="index.html">Retour à l'accueil</a></p>`,
     200
   );
 }
@@ -93,7 +107,7 @@ export async function onRequestPost({ request, env }) {
       "Erreur",
       `  <h1>Formulaire invalide</h1>
   <p>Les données envoyées n'ont pas pu être lues.</p>
-  <p><a href="/contact.html">Retour au formulaire</a></p>`,
+  <p><a href="contact.html">Retour au formulaire</a></p>`,
       400
     );
   }
@@ -150,7 +164,7 @@ ${liste}
     <li>Objet : ${escapeHtml(objet)}</li>
     <li>Message : ${escapeHtml(message)}</li>
   </ul>
-  <p><a href="/contact.html">Retour au formulaire</a></p>`,
+  <p><a href="contact.html">Retour au formulaire</a></p>`,
       400
     );
   }
@@ -164,7 +178,7 @@ ${liste}
       `  <h1>Service indisponible</h1>
   <p>Le service de contact n'est pas encore configuré.</p>
   <p>Votre message n'a pas été enregistré.</p>
-  <p><a href="/contact.html">Retour au formulaire</a></p>`,
+  <p><a href="contact.html">Retour au formulaire</a></p>`,
       503
     );
   }
