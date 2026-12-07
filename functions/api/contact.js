@@ -27,6 +27,7 @@ const FOOTER = `  <footer>
           <li><a href="accessibilite.html">Accessibilité : non conforme</a></li>
           <li><a href="https://cnantenin-alt.github.io/codex-prime/#projet">Site de NCO</a></li>
           <li><a href="donnees-personnelles.html">Cookies / Données personnelles</a></li>
+          <li><a href="cookies.html#parametrer" class="lien-consentement" data-consentement-ouvrir>Paramétrer vos choix</a></li>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
         </ul>
       </nav>
@@ -52,6 +53,7 @@ function page(titre, corps) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(titre)} · Codex Prime</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="consentement.css">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -72,6 +74,7 @@ ${corps}
   </main>
 
 ${FOOTER}
+  <script src="consentement.js" defer></script>
 </body>
 </html>
 `;

@@ -7,6 +7,7 @@
   <meta name="description" content="Codex Prime — mon premier projet publié avec GitHub Pages.">
   <link rel="canonical" href="https://codex-prime-2ez.pages.dev/">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="consentement.css">
   <style>
     :root {
       --bg: #f7f7f5;
@@ -103,6 +104,32 @@
         <p>La mise en page fonctionne aussi bien sur ordinateur que sur téléphone.</p>
       </div>
     </section>
+
+    <section id="media" class="media" aria-labelledby="titre-media">
+      <h2 id="titre-media">Vidéo et carte</h2>
+      <div class="media-grille">
+        <figure class="media-bloc">
+          <div class="contenu-externe" data-usage="videos" data-src="https://www.youtube-nocookie.com/embed/LCEmiRjPEtQ" data-titre="Andrej Karpathy : Software Is Changing (Again), Y Combinator, 2025" data-type="video">
+            <div class="cs-ph">
+              <p>Cette vidéo est hébergée par YouTube (Google). La lire peut déposer des traceurs.</p>
+              <button type="button" class="cs-bouton" data-afficher hidden>Afficher la vidéo</button>
+              <a href="cookies.html#parametrer" data-consentement-ouvrir>Paramétrer vos choix</a>
+            </div>
+          </div>
+          <figcaption>Andrej Karpathy : Software Is Changing (Again), Y Combinator, 2025. <a href="https://www.youtube.com/watch?v=LCEmiRjPEtQ" rel="noopener">Voir la vidéo sur YouTube</a> (site externe).</figcaption>
+        </figure>
+        <figure class="media-bloc">
+          <div class="contenu-externe" data-usage="videos" data-src="https://www.openstreetmap.org/export/embed.html?bbox=2.2950%2C48.8530%2C2.3650%2C48.8700&amp;layer=mapnik&amp;marker=48.8566%2C2.3522" data-titre="Carte d'exemple : centre de Paris (OpenStreetMap)" data-type="carte">
+            <div class="cs-ph">
+              <p>Cette carte est fournie par OpenStreetMap. L'afficher transmet votre adresse IP à ce service pour charger les tuiles.</p>
+              <button type="button" class="cs-bouton" data-afficher hidden>Afficher la carte</button>
+              <a href="cookies.html#parametrer" data-consentement-ouvrir>Paramétrer vos choix</a>
+            </div>
+          </div>
+          <figcaption>Carte d'exemple : centre de Paris (OpenStreetMap).</figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -115,11 +142,13 @@
           <li><a href="accessibilite.html">Accessibilité : non conforme</a></li>
           <li><a href="https://cnantenin-alt.github.io/codex-prime/#projet">Site de NCO</a></li>
           <li><a href="donnees-personnelles.html">Cookies / Données personnelles</a></li>
+          <li><a href="cookies.html#parametrer" class="lien-consentement" data-consentement-ouvrir>Paramétrer vos choix</a></li>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
         </ul>
       </nav>
       <p>© 2026 Codex Prime</p>
     </div>
   </footer>
+  <script src="consentement.js" defer></script>
 </body>
 </html>
