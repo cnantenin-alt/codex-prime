@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookies et traceurs · Codex Prime</title>
+  <link rel="canonical" href="https://codex-prime-2ez.pages.dev/cookies.html">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="consentement.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <header>
+    <div class="container">
+      <a class="logo" href="index.html">Codex <span>Prime</span></a>
+      <nav aria-label="Navigation principale" class="nav-principale">
+        <a href="index.html">Accueil</a>
+        <a href="outils.html">Outils</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="container page">
+    <nav aria-label="Fil d'Ariane" class="ariane"><ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Cookies et traceurs</li></ol></nav>
+    <h1>Cookies et traceurs</h1>
+    <p>Ce site ne charge aucun service externe (statistiques, vidéo, carte) sans votre accord. Vous pouvez accepter, refuser ou choisir usage par usage, et changer d'avis à tout moment.</p>
+
+    <section id="parametrer" aria-labelledby="titre-parametrer">
+      <h2 id="titre-parametrer">Paramétrer vos choix</h2>
+      <p>Le bouton ci-dessous rouvre le panneau de choix. Le lien « Paramétrer vos choix » est aussi disponible dans le pied de page de chaque page.</p>
+      <p><button type="button" class="cs-bouton cs-bouton-page" data-consentement-ouvrir>Paramétrer vos choix</button></p>
+    </section>
+
+    <section aria-labelledby="titre-liste">
+      <h2 id="titre-liste">Ce que le site dépose ou charge</h2>
+      <div class="table-defilante" role="region" aria-labelledby="titre-liste" tabindex="0">
+        <table class="table-traceurs">
+          <caption class="visuellement-masque">Ce que le site dépose ou charge</caption>
+          <thead>
+            <tr><th scope="col">Nom</th><th scope="col">Usage</th><th scope="col">Fournisseur</th><th scope="col">Finalité</th><th scope="col">Accord nécessaire</th><th scope="col">Durée</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>codex-prime-consentement</code> (stockage local)</th><td>nécessaire</td><td>Codex Prime</td><td>mémoriser vos choix (version, date, date limite)</td><td>non (nécessaire)</td><td>6 mois</td></tr>
+            <tr><th scope="row">Statistiques de visite</th><td>statistiques</td><td>aucun outil actif à ce jour</td><td>—</td><td>oui</td><td>—</td></tr>
+            <tr><th scope="row">Lecteur vidéo YouTube (youtube-nocookie.com)</th><td>vidéos</td><td>Google</td><td>afficher la vidéo ; peut déposer des cookies ou utiliser le stockage local lors de la lecture</td><td>oui</td><td>selon Google (<a href="https://policies.google.com/privacy" rel="noopener">politique de confidentialité de Google</a>)</td></tr>
+            <tr><th scope="row">Carte OpenStreetMap (openstreetmap.org)</th><td>vidéos</td><td>OpenStreetMap Foundation</td><td>afficher la carte ; votre adresse IP est transmise pour charger les tuiles</td><td>oui</td><td>selon l'OSMF (<a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">politique de confidentialité de l'OSMF</a>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Le choix est redemandé après 6 mois, ou lorsque cette liste change (version 2026-12-03).</p>
+      <p>L'hébergeur peut journaliser les connexions techniques (adresse IP) ; ces journaux ne sont pas des traceurs déposés sur votre appareil.</p>
+      <p>Les données collectées par le formulaire de contact sont décrites sur la page <a href="donnees-personnelles.html">Cookies / Données personnelles</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <nav aria-label="Pied de page" class="nav-pied">
+        <ul>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="aide.html">Aide</a></li>
+          <li><a href="info-site.html">Info site</a></li>
+          <li><a href="accessibilite.html">Accessibilité : non conforme</a></li>
+          <li><a href="https://cnantenin-alt.github.io/codex-prime/#projet">Site de NCO</a></li>
+          <li><a href="donnees-personnelles.html">Cookies / Données personnelles</a></li>
+          <li><a href="cookies.html#parametrer" class="lien-consentement" data-consentement-ouvrir>Paramétrer vos choix</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+      <p>© 2026 Codex Prime</p>
+    </div>
+  </footer>
+  <script src="consentement.js" defer></script>
+</body>
+</html>

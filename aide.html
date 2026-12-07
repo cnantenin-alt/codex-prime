@@ -6,6 +6,7 @@
   <title>Aide · Codex Prime</title>
   <link rel="canonical" href="https://codex-prime-2ez.pages.dev/aide.html">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="consentement.css">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -26,7 +27,7 @@
     <h2>Lien d'évitement</h2>
     <p>Sur chaque page, le premier élément accessible au clavier est le lien « Aller au contenu ». Il apparaît lorsque vous appuyez sur la touche Tab et vous mène directement au contenu principal de la page.</p>
     <h2>Pied de page</h2>
-    <p>Le pied de page, présent sur toutes les pages, regroupe les liens vers le contact, l'aide, les informations sur le site, la déclaration d'accessibilité, le site de NCO, la page Cookies / Données personnelles et les mentions légales.</p>
+    <p>Le pied de page, présent sur toutes les pages, regroupe les liens vers le contact, l'aide, les informations sur le site, la déclaration d'accessibilité, le site de NCO, la page Cookies / Données personnelles, les mentions légales et le lien « Paramétrer vos choix », qui rouvre le panneau de choix sur les cookies et traceurs (ou mène à la page Cookies et traceurs si JavaScript est désactivé).</p>
     <h2>Agrandir l'affichage</h2>
     <p>Pour agrandir le texte, utilisez le zoom de votre navigateur : Ctrl et + (Windows, Linux) ou Cmd et + (macOS). Ctrl ou Cmd et 0 rétablit la taille d'origine. La mise en page s'adapte à la taille de l'écran.</p>
     <h2>Liste des pages</h2>
@@ -38,6 +39,7 @@
       <li><a href="info-site.html">Info site</a></li>
       <li><a href="accessibilite.html">Accessibilité : non conforme</a></li>
       <li><a href="donnees-personnelles.html">Cookies / Données personnelles</a></li>
+      <li><a href="cookies.html">Cookies et traceurs</a></li>
       <li><a href="mentions-legales.html">Mentions légales</a></li>
     </ul>
   </main>
@@ -52,11 +54,13 @@
           <li><a href="accessibilite.html">Accessibilité : non conforme</a></li>
           <li><a href="https://cnantenin-alt.github.io/codex-prime/#projet">Site de NCO</a></li>
           <li><a href="donnees-personnelles.html">Cookies / Données personnelles</a></li>
+          <li><a href="cookies.html#parametrer" class="lien-consentement" data-consentement-ouvrir>Paramétrer vos choix</a></li>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
         </ul>
       </nav>
       <p>© 2026 Codex Prime</p>
     </div>
   </footer>
+  <script src="consentement.js" defer></script>
 </body>
 </html>
